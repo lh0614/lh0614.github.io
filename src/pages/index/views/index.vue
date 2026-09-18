@@ -179,7 +179,7 @@
 export default {
   data() {
     return {
-      activeTab: 'qrll', // 设置默认激活的标签
+      activeTab: 'attributes', // 设置默认激活的标签
     }
   },
   methods: {
