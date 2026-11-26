@@ -2,7 +2,7 @@
   <div class="game-instructions">
     <div style="text-align: center">欢迎大道的兄弟姐妹</div>
     <br />
-    <van-tabs v-model="activeTab" @change="onTabChange">
+    <van-tabs v-model:active="activeTab">
       <van-tab title="属性说明" name="attributes"></van-tab>
       <van-tab title="增减说明" name="increments"></van-tab>
       <van-tab title="强弱灵/疗" name="qrll"></van-tab>
@@ -176,15 +176,24 @@
 </template>
 
 <script>
+import { guideSections } from '../ai-workbench/knowledge'
+
 export default {
+  name: 'GuideView',
+  props: {
+    section: { type: String, default: '' },
+  },
   data() {
     return {
-      activeTab: 'attributes', // 设置默认激活的标签
+      activeTab: 'attributes',
     }
   },
-  methods: {
-    onTabChange(name) {
-      this.activeTab = name // 更新当前激活的标签
+  watch: {
+    section: {
+      immediate: true,
+      handler(value) {
+        this.activeTab = guideSections.includes(value) ? value : 'attributes'
+      },
     },
   },
 }

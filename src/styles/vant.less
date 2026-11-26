@@ -1,4 +1,5 @@
-// 所有默认基础样式变量： https://github.com/youzan/vant/blob/2.x/src/style/var.less
-// vant样式覆盖
-@dialog-width: 80%;
-@dialog-font-size: 12px;
+// Vant 4 通过 CSS 变量覆盖主题，不再注入 Vant 2 的 Less 变量。
+:root {
+  --van-dialog-width: 80%;
+  --van-dialog-font-size: 12px;
+}

@@ -1,5 +1,5 @@
 <template>
-  <div id="app">
+  <div class="app">
     <router-view />
   </div>
 </template>
@@ -13,6 +13,7 @@ export default {
 <style lang="less">
 @import './../../styles/variables.less';
 body {
+  min-width: 320px;
   font-family: 'Source Sans Pro', 'Helvetica Neue', Arial, sans-serif;
   font-size: 16px;
   -webkit-font-smoothing: antialiased;
@@ -20,7 +21,7 @@ body {
   color: #34495e;
   background-color: @background-class-detail;
   margin: 0;
-  height: 100%;
+  min-height: 100%;
   box-sizing: border-box;
   a {
     color: #42b983;
@@ -51,5 +52,11 @@ body {
     background: #fff;
     color: #333;
   }
+}
+
+html,
+#app,
+.app {
+  min-height: 100%;
 }
 </style>

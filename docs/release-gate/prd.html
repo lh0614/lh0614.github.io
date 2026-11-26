@@ -1,0 +1,339 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="light">
+  <title>启航台 / Release Desk 产品需求</title>
+  <style>
+    :root {
+      --ink: #171c3b;
+      --muted: #505972;
+      --paper: #f0f3fb;
+      --iris: #5558df;
+      --iris-dark: #4648bf;
+      --white: #fff;
+      --line: #dbe1ef;
+      --mint: #e2f6ed;
+      --green: #1e614d;
+      --amber: #ffefc9;
+      --brown: #754603;
+      --serif: "Songti SC", "Noto Serif CJK SC", "SimSun", serif;
+      --sans: "PingFang SC", "Microsoft YaHei", system-ui, sans-serif;
+    }
+
+    *, *::before, *::after { box-sizing: border-box; }
+    html { scroll-padding-top: 1.5rem; }
+    body {
+      margin: 0;
+      background: var(--paper);
+      color: var(--ink);
+      font: 1rem/1.75 var(--sans);
+      overflow-wrap: anywhere;
+    }
+    a { color: var(--iris-dark); text-underline-offset: .2em; }
+    a:focus-visible { outline: 2px solid var(--iris); outline-offset: 4px; }
+    p { margin: 0 0 1em; }
+    code { font: .86em/1.4 ui-monospace, "SFMono-Regular", Consolas, monospace; }
+    h1, h2, h3 { margin: 0; line-height: 1.25; }
+    h1, h2 { font-family: var(--serif); }
+    h2 { margin-bottom: .7em; font-size: clamp(1.55rem, 2.8vw, 2.3rem); }
+    h3 { margin: 1.25em 0 .6em; font-size: 1.08rem; }
+
+    .shell { width: min(100% - 2.5rem, 72rem); margin-inline: auto; }
+    .top {
+      background: var(--ink);
+      color: var(--white);
+      border-bottom: 5px solid var(--iris);
+    }
+    .top-bar {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: .5rem 1rem;
+      padding: 1.05rem 0;
+      border-bottom: 1px solid #41466b;
+    }
+    .top-bar p { margin: 0; color: #d0d5ef; font-size: .9rem; }
+    .top-bar a { color: #e4e5ff; font-size: .9rem; }
+    .hero {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) minmax(15rem, .76fr);
+      align-items: end;
+      gap: clamp(1.6rem, 5vw, 5rem);
+      padding-block: clamp(2rem, 7vw, 5rem);
+    }
+    .hero h1 { font-size: clamp(3rem, 8vw, 6.2rem); letter-spacing: -.07em; }
+    .hero .english { margin: .25rem 0 1rem; font-size: clamp(1.15rem, 3vw, 1.7rem); }
+    .hero .summary { max-width: 30rem; color: #dce1f5; margin: 0; }
+    .docket {
+      padding: 1.25rem 1.5rem 1.4rem;
+      color: var(--ink);
+      background: var(--white);
+      border-radius: .45rem .45rem 1.2rem .45rem;
+      border-top: .25rem solid var(--iris);
+    }
+    .docket h2 { margin: 0 0 .55rem; font: 700 1.15rem/1.5 var(--sans); }
+    .docket-line {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: baseline;
+      gap: .45rem;
+      padding-bottom: .65rem;
+      margin-bottom: .7rem;
+      border-bottom: 1px dashed var(--line);
+    }
+    .docket-line p { margin: 0; font-weight: 700; }
+    .docket small { font-size: .85rem; color: var(--muted); }
+    .docket .window { margin: .2rem 0 .65rem; font-variant-numeric: tabular-nums; }
+
+    .layout {
+      display: grid;
+      grid-template-columns: 11rem minmax(0, 1fr);
+      gap: clamp(1rem, 4vw, 3.5rem);
+      align-items: start;
+      margin-block: clamp(1.5rem, 4vw, 3.5rem) 3rem;
+    }
+    .toc { position: sticky; top: 1.5rem; }
+    .toc p { color: var(--muted); font-size: .82rem; font-weight: 700; margin-bottom: .65rem; }
+    .toc ul { padding: 0 0 0 .85rem; margin: 0; border-left: 1px solid var(--line); list-style: none; }
+    .toc a { display: inline-block; padding: .28rem 0; text-decoration: none; color: var(--ink); }
+    .toc a:hover { color: var(--iris-dark); text-decoration: underline; }
+    article {
+      min-width: 0;
+      padding: clamp(1rem, 4vw, 3rem);
+      background: var(--white);
+      border: 1px solid var(--line);
+      border-radius: 1rem;
+    }
+    article > section + section {
+      border-top: 1px solid var(--line);
+      margin-top: 2.5rem;
+      padding-top: 2.25rem;
+    }
+    article section > p { max-width: 44rem; }
+    ul, ol { padding-left: 1.35em; margin: .35rem 0 0; }
+    li + li { margin-top: .35rem; }
+    .tag {
+      display: inline-block;
+      border-radius: 999px;
+      padding: .13rem .62rem;
+      background: #ebecff;
+      color: #373a9d;
+      font-size: .8rem;
+      font-weight: 700;
+      white-space: nowrap;
+    }
+    .ok { background: var(--mint); color: var(--green); }
+    .hold { background: var(--amber); color: var(--brown); }
+    .note {
+      margin: 1.1rem 0 0;
+      padding: .85rem 1rem;
+      border-left: .25rem solid var(--iris);
+      background: var(--paper);
+    }
+    .note p { margin: 0; }
+    .table-scroll { overflow-x: auto; margin: .65rem 0 .95rem; }
+    table { width: 100%; border-collapse: collapse; font-size: .92rem; }
+    th, td { padding: .57rem .75rem; border-bottom: 1px solid var(--line); text-align: left; vertical-align: top; }
+    th { background: var(--paper); white-space: nowrap; }
+    .id { white-space: nowrap; font-variant-numeric: tabular-nums; }
+    .timeline { list-style: none; padding-left: 1rem; margin-left: .3rem; border-left: 2px solid #dadcf9; }
+    .timeline li { position: relative; padding-left: .5rem; }
+    .timeline li + li { margin-top: .75rem; }
+    .timeline li::before {
+      position: absolute;
+      top: .55em;
+      left: -1.28rem;
+      width: .48rem;
+      height: .48rem;
+      border-radius: 50%;
+      background: var(--iris);
+      content: "";
+    }
+    footer { padding: 0 0 2rem; font-size: .88rem; color: var(--muted); }
+
+    @media (max-width: 42rem) {
+      .shell { width: min(100% - 1.5rem, 72rem); }
+      .hero, .layout { grid-template-columns: minmax(0, 1fr); }
+      .hero .summary { max-width: 24rem; }
+      .toc { position: static; }
+      .toc p { margin-bottom: .25rem; }
+      .toc ul { display: flex; flex-wrap: wrap; gap: .1rem .85rem; padding: 0; border: 0; }
+      .toc li + li { margin: 0; }
+      .toc a { padding: .35rem 0; }
+      article > section + section { margin-top: 1.8rem; padding-top: 1.6rem; }
+      th, td { padding: .45rem .5rem; }
+    }
+    @media print {
+      body, .top, article { background: #fff; color: #111; }
+      .top { border-width: 2px; }
+      .top-bar, .toc, footer { display: none; }
+      .hero { padding-block: .75rem; }
+      .hero .summary { color: #222; }
+      .layout { display: block; margin: 0; }
+      article { border: none; padding: .4rem 0; }
+      h2, h3 { break-after: avoid; }
+      .note, tr { break-inside: avoid; }
+    }
+  </style>
+</head>
+<body>
+  <header class="top">
+    <div class="shell">
+      <div class="top-bar">
+        <p>启航台产品需求 / v1.0</p>
+        <a href="./prototype.html">打开交互原型</a>
+      </div>
+      <div class="hero">
+        <div>
+          <h1>启航台</h1>
+          <p class="english" lang="en">Release Desk</p>
+          <p class="summary">执行者收集发布证据、处理风险。审批者在发布窗口前核对拦截项，并留下发布或回滚记录。</p>
+        </div>
+        <section class="docket" aria-labelledby="docket-title">
+          <div class="docket-line">
+            <p class="id">RLS-241</p>
+            <span class="tag hold">尚有阻塞</span>
+          </div>
+          <h2 id="docket-title">移动端结算改版 v2.14.0</h2>
+          <small>计划窗口 / 北京时间</small>
+          <p class="window"><time datetime="2026-11-27T20:00:00+08:00">2026-11-27 20:00</time>–<time datetime="2026-11-27T21:30:00+08:00">21:30</time></p>
+          <small>关键检查通过 1 / 4，阻塞风险 1 项</small>
+        </section>
+      </div>
+    </div>
+  </header>
+
+  <main class="shell layout">
+    <nav class="toc" aria-label="产品需求目录">
+      <p>产品需求目录</p>
+      <ul>
+        <li><a href="#goals">用户目标</a></li>
+        <li><a href="#views">页面与导航</a></li>
+        <li><a href="#rules">角色与门禁</a></li>
+        <li><a href="#seed">初始发布档案</a></li>
+        <li><a href="#storage">保存与导出</a></li>
+        <li><a href="#acceptance">交付验收</a></li>
+        <li><a href="#scope">实现范围</a></li>
+      </ul>
+    </nav>
+
+    <article aria-label="启航台产品需求正文">
+      <section id="goals">
+        <h2>用户目标</h2>
+        <ul>
+          <li><strong>执行者</strong>打开发布档案就能找到下一项可做的检查、待补证据和需处理的风险，刷新页面后继续工作。</li>
+          <li><strong>审批者</strong>能从总览进入具体拦截项，区分可直接解决的风险和待审豁免，在规则满足后确认发布。</li>
+          <li><strong>交接人员</strong>通过活动记录查清状态和原因，并能导出完整检查清单用于独立复核。</li>
+        </ul>
+      </section>
+
+      <section id="views">
+        <h2>页面与导航</h2>
+        <div class="table-scroll">
+          <table aria-label="页面与深链接">
+            <thead><tr><th scope="col">页面</th><th scope="col">Hash 链接</th><th scope="col">操作与信息</th></tr></thead>
+            <tbody>
+              <tr><td>总览</td><td><code>#/overview</code></td><td>显示版本、窗口、角色、发布状态、关键项进度和仍在阻塞的条目。条目可定位到清单或风险，发布与回滚在这里操作。</td></tr>
+              <tr><td>检查清单</td><td><code>#/checklist</code></td><td>查看关键性、状态、依赖与证据，执行者可保存单项变更。直接显示不可通过的前置条件，支持导出完整清单。</td></tr>
+              <tr><td>风险</td><td><code>#/risks</code></td><td>区分阻塞和观察两级。显示当前状态、豁免原因和审核结果，按角色提供处置操作。</td></tr>
+              <tr><td>活动记录</td><td><code>#/activity</code></td><td>时间倒序，显示时间、角色、对象和动作。按角色与动作组合筛选，提供清除筛选和空结果提示。</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <p>默认打开总览，非法 Hash 回到总览。直接打开某个 Hash、刷新及浏览器前进后退均可回到对应页面。标题栏提供当前角色和四页导航，所有页面的发布状态来自同一份数据。</p>
+        <p>桌面左侧导航，右侧以发布档案、检查表和活动时间线组织。窄屏导航与统计单列排列，清单按任务呈现，保持控件和状态文字可读，页面不横向溢出。对话框支持键盘操作、取消及返回触发控件。</p>
+        <p>视觉参考<a href="./prototype.html">同目录原型</a>。以墨蓝承载发布档案，冷蓝区分底层，靛紫标记可操作项，薄荷与琥珀提示通过和阻塞。状态同时有文字。</p>
+      </section>
+
+      <section id="rules">
+        <h2>角色与门禁</h2>
+        <p>首次打开使用执行者。角色切换用于本地演示，审批者和执行者浏览同一个发布档案。所有写入同时核验角色、发布状态和当前记录状态。</p>
+
+        <h3>检查状态</h3>
+        <p>检查可设为待处理、进行中及已通过。执行者确认通过前，所有直接前置任务必须已通过。关键检查置为或保持通过时，证据去除首尾空白后必须非空。若任一直接依赖此任务的检查仍已通过，禁止将该前置改回非通过。</p>
+
+        <h3>风险与豁免</h3>
+        <ol class="timeline">
+          <li>执行者可解决开放风险。对于开放的阻断风险，也可填写非空原因并申请豁免。</li>
+          <li>审批者可批准或驳回待审豁免。批准后显示已豁免，驳回后返回开放。保留审批动作和原申请原因供复核。</li>
+          <li>开放或待审豁免的阻塞风险计入门禁。已解决、已批准豁免和任意状态的观察风险均不拦截发布。</li>
+        </ol>
+
+        <h3>发布、冻结和回滚</h3>
+        <p>待发布档案只允许审批者确认发布。每个关键任务都已通过且有非空证据，同时不存在开放或待审豁免的阻塞风险。界面列出每个仍未满足的条件。</p>
+        <p>发布后冻结检查和风险的编辑。审批者可以填写非空原因并确认回滚。回滚后档案只读，历史记录及清单导出继续可用。角色切换、导航和筛选也可继续用于查看。取消确认均保持原状态。</p>
+        <aside class="note" aria-label="门禁种子关系">
+          <p><strong>可验证的主流程</strong> 先通过 T02，再通过 T03，补齐 T06。随后解决 R01 或由审批者批准它的豁免。切换为审批者即可发布，开放的 R02 仍可查看。</p>
+        </aside>
+      </section>
+
+      <section id="seed">
+        <h2>初始发布档案</h2>
+        <p><strong>RLS-241</strong> 移动端结算改版 <strong>v2.14.0</strong>，2026-11-27 20:00–21:30（北京时间）。档案初始为待发布。</p>
+        <div class="table-scroll">
+          <table aria-label="初始检查清单">
+            <thead><tr><th scope="col">编号</th><th scope="col">检查项</th><th scope="col">关键</th><th scope="col">初始状态</th><th scope="col">前置</th></tr></thead>
+            <tbody>
+              <tr><td class="id">T01</td><td>接口契约</td><td>是</td><td><span class="tag ok">已通过</span></td><td>无</td></tr>
+              <tr><td class="id">T02</td><td>支付幂等验证</td><td>是</td><td><span class="tag">进行中</span></td><td class="id">T01</td></tr>
+              <tr><td class="id">T03</td><td>安卓弱网回归</td><td>是</td><td>待处理</td><td class="id">T02</td></tr>
+              <tr><td class="id">T04</td><td>iOS 结算验收</td><td>否</td><td><span class="tag ok">已通过</span></td><td class="id">T01</td></tr>
+              <tr><td class="id">T05</td><td>监控告警确认</td><td>否</td><td><span class="tag ok">已通过</span></td><td>无</td></tr>
+              <tr><td class="id">T06</td><td>回滚预案演练</td><td>是</td><td>待处理</td><td>无</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <p>T01 预置一条非空演示证据，例如「结算接口契约核对完成，兼容字段检查通过」。总览初始显示 1/4 个关键检查通过。</p>
+        <div class="table-scroll">
+          <table aria-label="初始风险清单">
+            <thead><tr><th scope="col">编号</th><th scope="col">风险</th><th scope="col">级别</th><th scope="col">初始状态</th></tr></thead>
+            <tbody>
+              <tr><td class="id">R01</td><td>Android 弱网回执重复</td><td><span class="tag hold">阻塞</span></td><td>开放</td></tr>
+              <tr><td class="id">R02</td><td>旧版本埋点延迟</td><td>观察</td><td>开放</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </section>
+
+      <section id="storage">
+        <h2>保存与导出</h2>
+        <ul>
+          <li>以独立、有版本的 <code>localStorage</code> 键保存检查、风险、发布状态和活动。首次缺记录时载入初始档案。刷新后恢复已保存状态并重新计算门禁。</li>
+          <li>每次成功保存检查变更、解决风险、提交或审核豁免、发布及回滚，追加一条包含实际时间、角色、目标和动作的活动。原因类动作保留原因。取消、被拦截或未保存的操作不追加活动，筛选与导出不修改数据。</li>
+          <li>JSON 损坏、结构错误或版本不受支持时，显示恢复提示并原样保留旧数据。仅显式确认重置后才替换为初始档案。写入失败时显示未保存，保留已提交的数据和活动，一次业务变更与对应活动一同保存。</li>
+          <li>CSV 始终导出全部六项检查，包含编号、名称、关键性、状态、前置编号和证据。按 CSV 规则转义引号、逗号及换行，保护用户文本免触发电子表格公式。界面按文本显示证据与原因。</li>
+        </ul>
+      </section>
+
+      <section id="acceptance">
+        <h2>交付验收</h2>
+        <div class="table-scroll">
+          <table aria-label="可独立复查的验收条件">
+            <thead><tr><th scope="col">验收路径</th><th scope="col">通过条件</th></tr></thead>
+            <tbody>
+              <tr><td>前置与证据</td><td>先尝试通过 T03，指出 T02 未通过。尝试提交 T02 的空白证据时保留现状。T04 已通过时尝试撤回 T01，应被拦截。完成 T02 后可带证据通过 T03。</td></tr>
+              <tr><td>风险处置</td><td>执行者提交空白原因时保存失败，填写原因后 R01 待审且仍阻塞发布。执行者不能审批。审批者驳回后回到开放，再提交并批准后解除阻塞。另验证执行者可直接解决开放风险。</td></tr>
+              <tr><td>发布与回滚</td><td>执行者或任一门禁未满足时无法发布。四项关键检查有证据且 R01 已解决或获豁免时，审批者可发布。发布后编辑冻结。空白原因或执行者回滚失败，审批者填写原因后可回滚。回滚后仍能导出。</td></tr>
+              <tr><td>记录与耐久性</td><td>刷新后恢复状态、原因和活动。每个成功写入有对应记录，对无权限、取消及失败操作无虚构记录。损坏状态保持原始值直至确认重置。筛选可用，导出并解析 CSV 得到完整六项。</td></tr>
+              <tr><td>真实浏览器</td><td>用实际按钮完成一条发布及回滚流程，另验证至少一条被阻塞路径。在桌面与 390 px 窄屏检查键盘、弹窗和页面滚动。在生产构建预览中直接打开深链接并刷新，用浏览器确认关键交互与状态。</td></tr>
+              <tr><td>构建与变更范围</td><td>运行受影响的 Vitest 用例、<code>npm run lint</code>、<code>npm run typecheck</code>、<code>npm run build</code>，记录真实结果。核对工作区差异，保留已有修改与未跟踪文件。</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </section>
+
+      <section id="scope">
+        <h2>实现范围</h2>
+        <p>产品入口为根目录 <code>release-gate.html</code>，业务代码与样式放在 <code>src/pages/release-gate/</code>，定向用例放在 <code>tests/unit/release-gate*.spec.ts</code>。复用现有 Vue 3、TypeScript、Vite 和依赖。现有 MPA 自动发现 HTML 入口，不需要调整构建配置或已有路由。</p>
+        <p>首版交付单个本地发布档案和角色演示。实际发布系统、外部服务、鉴权、多用户同步、多个档案、通知及数据导入均在本次范围之外。</p>
+      </section>
+    </article>
+  </main>
+
+  <footer class="shell">启航台产品需求与<a href="./prototype.html">交互原型</a>配套使用。</footer>
+</body>
+</html>

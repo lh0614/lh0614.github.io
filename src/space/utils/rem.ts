@@ -64,7 +64,7 @@ export function autoRem(options?: AutoRemOptions) {
   let dpr: number = window.devicePixelRatio || 1
   const resizeEvt: string = 'resize'
   const resizeCall = () => {
-    const clientWidth: number = docEl.clientWidth
+    const clientWidth: number = Math.min(docEl.clientWidth, baseScreenWidth)
     const clientHeight: number = docEl.clientHeight
     if (!clientWidth) {
       docEl.style.fontSize = 100 + 'px'

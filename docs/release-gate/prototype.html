@@ -1,0 +1,35 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="light">
+  <title>启航台 · 发布验收原型</title>
+  <link rel="stylesheet" href="prototype.css">
+  <script src="prototype.js" defer></script>
+</head>
+<body>
+  <div class="layout">
+    <aside class="rail">
+      <a href="#/overview" class="brand"><span class="brand-mark" aria-hidden="true"><i></i><b></b></span><span>启航台<small>Release Desk</small></span></a>
+      <div class="release-picker"><span class="version-dot"></span><span><strong>移动端结算改版</strong><small>RLS-241 / v2.14.0</small></span></div>
+      <nav aria-label="发布工作台">
+        <a href="#/overview"><span class="nav-icon" aria-hidden="true">▦</span>发布总览</a>
+        <a href="#/checklist"><span class="nav-icon" aria-hidden="true">☷</span>验收清单</a>
+        <a href="#/risks"><span class="nav-icon" aria-hidden="true">◇</span>阻断与豁免</a>
+        <a href="#/activity"><span class="nav-icon" aria-hidden="true">≋</span>操作记录</a>
+      </nav>
+      <div class="rail-end"><a href="prd.html">查看需求文档</a><button type="button" class="reset-link" data-action="reset">重置原型</button></div>
+    </aside>
+    <main class="main" id="main">
+      <header class="topbar">
+        <div class="location">发布工作台 <span aria-hidden="true"> / </span><strong id="view-name"></strong></div>
+        <label class="role-control">当前角色 <select id="role-select"><option>执行者</option><option>审批者</option></select></label>
+      </header>
+      <div class="page" id="screen"></div>
+    </main>
+  </div>
+  <div id="toast" class="toast" role="status" hidden></div>
+  <dialog id="dialog"></dialog>
+</body>
+</html>

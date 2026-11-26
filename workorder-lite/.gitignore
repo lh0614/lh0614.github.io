@@ -1,0 +1,14 @@
+# Project-local dependencies, outputs and secrets
+backend/.venv/
+backend/.pytest_cache/
+backend/.ruff_cache/
+**/__pycache__/
+*.py[cod]
+frontend/node_modules/
+frontend/dist/
+frontend/coverage/
+.env
+.env.*
+*.log
+.DS_Store
+artifacts/

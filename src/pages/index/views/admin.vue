@@ -9,6 +9,7 @@
 import MarkdownViewer from './MarkdownViewer.vue'
 
 export default {
+  name: 'AdminPlaceholder',
   components: {
     MarkdownViewer,
   },

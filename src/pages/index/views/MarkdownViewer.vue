@@ -5,6 +5,7 @@
 </template>
 
 <script>
+import DOMPurify from 'dompurify'
 import { marked } from 'marked'
 
 export default {
@@ -16,8 +17,7 @@ export default {
   },
   computed: {
     compiledMarkdown() {
-      // 将 Markdown 文本转换为 HTML
-      return marked(this.content)
+      return DOMPurify.sanitize(marked(this.content))
     },
   },
 }
